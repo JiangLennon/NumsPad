@@ -6,7 +6,7 @@
 //  原始思路来自 xCuri0/TouchpadKeypad。
 //
 //  相对上游的主要改动：
-//    1. 网格从写死的 4x4 改成可配置 Rows/Cols（默认按小新智能键盘膜：4 行 5 列 = 20 格）
+//    1. 网格从写死的 4x4 改成可配置 Rows/Cols（默认 4 行 5 列 = 20 格）
 //    2. 增加四角快捷区（左上/右上/左下/右下），支持「点一下」或「从角落往里滑」触发，
 //       可绑定 打开计算器 / 数字与触控模式切换 / 任意虚拟键码
 //    3. 增加布局预览窗口：实时显示每个格子对应的按键和落点，方便跟膜上的印刷对齐
@@ -402,7 +402,7 @@ static std::string BindingToken(const Binding& b) {
     return s + VkToToken(b.vk);
 }
 
-// 默认按「小新智能键盘」膜的实际印刷：4 行 x 5 列，最后一列 Enter 为上下两格通高
+// 默认按 4 行 x 5 列的实际印刷：最后一列 Enter 为上下两格通高
 //（第 3 行第 5 格、第 4 行第 5 格都是 Enter，所以点在长条 Enter 的任何一半都生效）
 static void SetDefaults() {
     g_cfg = Config();
@@ -448,7 +448,7 @@ static void SaveConfig() {
     out << "Enabled=" << (g_cfg.enabled ? 1 : 0) << "\n";
     out << "Mode=" << (g_cfg.mode == 0 ? "single" : "multi") << "\n";
     out << "DebounceMs=" << (unsigned long long)g_cfg.debounceMs << "\n";
-    out << "\n# 网格：行数 x 列数（小新智能键盘膜是 4 行 5 列，20 格）\n";
+        out << "\n# 网格：行数 x 列数（默认 4 行 5 列，20 格）\n";
     out << "Rows=" << g_cfg.rows << "\n";
     out << "Cols=" << g_cfg.cols << "\n";
     out << "\n# 有效区相对整块触控板的收缩比例（%），用来对齐膜上的印刷区\n";
