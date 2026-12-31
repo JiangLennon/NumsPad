@@ -1,0 +1,59 @@
+﻿# NumsPad 配置文件（UTF-8 保存，改完右键托盘图标 -> 重新加载配置）
+# 每个 Key<序号> 对应网格里的一格，序号按行从左到右、从上到下，从 0 开始。
+# 预览窗口（托盘菜单「显示布局预览」）上会直接标出每格的序号和当前按键。
+#
+# 可用记号：
+#   0-9 数字      + - * / .       = 回车        Enter Back Tab Esc Del
+#   字母 a-z      F1-F24          Ctrl+C 等组合键  VK:0x70 直接写虚拟键码
+#   ÷ × − ± 也可以直接写（等同 / * - ）
+#   calc（打开计算器）  toggle（数字/触控模式切换）  none（这一格不响应）
+#
+Enabled=1
+Mode=multi
+DebounceMs=90
+
+# 网格：行数 x 列数（小新智能键盘膜是 4 行 5 列，20 格）
+Rows=4
+Cols=5
+
+# 有效区相对整块触控板的收缩比例（%），用来对齐膜上的印刷区
+InsetLeftPct=0
+InsetRightPct=0
+InsetTopPct=6
+InsetBottomPct=2
+
+# 四角快捷区（锚在整块触控板的角上，不受上面的内缩影响）
+CornerSizePct=12
+# tap=点一下触发  swipe=从角落往里滑才触发（默认，防误触）  both=点或滑都行
+CornerMode=swipe
+SwipeMinPct=8
+MergedCells=19
+CornerTL=calc
+CornerTR=toggle
+CornerBL=win+s
+CornerBR=none
+
+# 按键注入方式：auto=控制台窗口自动换成发字符  scancode=虚拟键码+扫描码  unicode=直接发字符  vk=只发虚拟键码
+InjectMode=auto
+
+# 键位映射
+Key0=7
+Key1=8
+Key2=9
+Key3=/
+Key4=back
+Key5=4
+Key6=5
+Key7=6
+Key8=*
+Key9=esc
+Key10=1
+Key11=2
+Key12=3
+Key13=-
+Key14=enter
+Key15=-
+Key16=0
+Key17=.
+Key18=+
+Key19=enter
