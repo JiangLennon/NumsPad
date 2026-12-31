@@ -1,0 +1,26 @@
+# 编译产物
+NumsPad.exe
+*.o
+*.obj
+*.exe.bak
+
+# 本机校准与运行数据（每人机器不同，不要提交）
+tpcalib.dat
+
+# 诊断日志
+selftest.txt
+simtest.txt
+hid_dump.txt
+rawlog.txt
+icons.txt
+schtasks-test.txt
+
+# 调试截图 / 图标导出
+icon-on.bmp
+icon-off.bmp
+icon-pair.png
+preview-*.png
+screen-now.png
+
+# 打包产物（二进制走 Releases）
+*.zip
